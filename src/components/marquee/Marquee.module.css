@@ -1,0 +1,40 @@
+.wrapper {
+  width: 100%;
+  background-color: var(--bg-brand-solid); /* hoặc #A33B3B tùy bạn */
+  overflow: hidden;
+  padding: var(--spacing-3) 0;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: marquee 18s linear infinite;
+}
+
+.track p {
+  font-size: var(--fs-text-xl);
+  color: var(--text-on-brand);
+  font-weight: var(--fw-regular);
+  margin: 0;
+  padding-right: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Hiệu ứng chạy ngang vô hạn */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  .track p {
+    font-size: var(--fs-text-lg);
+  }
+}

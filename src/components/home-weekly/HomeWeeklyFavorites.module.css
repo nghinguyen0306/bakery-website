@@ -1,0 +1,42 @@
+.section {
+  padding-top: var(--spacing-7xl);
+  padding-bottom: var(--spacing-3xl);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: var(--spacing-6);
+  color: var(--color-brand-500);
+}
+
+/* Grid product card */
+.grid {
+  row-gap: var(--spacing-8);
+}
+
+/* Wrapper từng card để gắn animation */
+.item {
+  grid-column: span 4;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+/* Khi scroll tới sẽ thêm class này */
+.itemVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .item {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 640px) {
+  .item {
+    grid-column: span 12;
+  }
+}

@@ -1,0 +1,247 @@
+/* globals.css */
+
+/* 1. Import tokens */
+@import "../styles/variables.css";
+
+/* 2. Base reset (cơ bản thôi) */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#__next {
+  height: 100%;
+}
+
+
+body {
+  font-family: var(--font-family-body); /* Lexend */
+  color: var(--text-default, #181d27);
+  background-color: var(--bg-default, #ffffff);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* KHUNG CHÍNH CHO NỘI DUNG */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width-desktop);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--container-padding-desktop);
+  padding-right: var(--container-padding-desktop);
+}
+
+/* GRID 12 CỘT */
+.layout-grid-12 {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  column-gap: var(--spacing-8);
+}
+
+/* Một số span hay dùng, thể thêm tiếp nếu cần */
+.col-span-1 { grid-column: span 1; }
+.col-span-3 { grid-column: span 3; }
+.col-span-4 { grid-column: span 4; }
+.col-span-6 { grid-column: span 6; }
+.col-span-7 { grid-column: span 7; }
+.col-span-8 { grid-column: span 8; }
+.col-span-9 { grid-column: span 9; }
+.col-span-12 { grid-column: span 12; }
+
+/* ============================
+   LAYOUT - HEADER FIXED
+============================ */
+:root {
+  --header-height: var(--spacing-24); /* 96px */
+}
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  z-index: 10;
+
+  background: var(--color-white);
+  border-bottom: 1px solid var(--border-primary);
+
+  display: flex;
+  align-items: center; /* căn giữa nội dung theo trục Y */
+}
+
+.site-main {
+  padding-top: var(--header-height);
+}
+
+/* =========================================
+   TYPOGRAPHY: DISPLAY (Fraunces)
+   ========================================= */
+
+.display-2xl {
+  font-family: var(--font-family-display);
+  font-size: var(--fs-display-2xl); /* 72px */
+  line-height: var(--lh-display-2xl); /* 90px */
+}
+
+.display-xl {
+  font-family: var(--font-family-display);
+  font-size: var(--fs-display-xl); /* 60px */
+  line-height: var(--lh-display-xl); /* 72px */
+}
+
+.display-lg {
+  font-family: var(--font-family-display);
+  font-size: var(--fs-display-lg); /* 48px */
+  line-height: var(--lh-display-lg); /* 60px */
+}
+
+.display-md {
+  font-family: var(--font-family-display);
+  font-size: var(--fs-display-md); /* 36px */
+  line-height: var(--lh-display-md); /* 44px */
+}
+
+.display-sm {
+  font-family: var(--font-family-display);
+  font-size: var(--fs-display-sm); /* 30px */
+  line-height: var(--lh-display-sm); /* 38px */
+}
+
+.display-xs {
+  font-family: var(--font-family-display);
+  font-size: var(--fs-display-xs); /* 24px */
+  line-height: var(--lh-display-xs); /* 32px */
+}
+
+/* =========================================
+   TYPOGRAPHY: TEXT (Lexend – body)
+   ========================================= */
+
+.text-xl {
+  font-family: var(--font-family-body);
+  font-size: var(--fs-text-xl); /* 20px */
+  line-height: var(--lh-text-xl); /* 30px */
+}
+
+.text-lg {
+  font-family: var(--font-family-body);
+  font-size: var(--fs-text-lg); /* 18px */
+  line-height: var(--lh-text-lg); /* 28px */
+}
+
+.text-md {
+  font-family: var(--font-family-body);
+  font-size: var(--fs-text-md); /* 16px */
+  line-height: var(--lh-text-md); /* 24px */
+}
+
+.text-sm {
+  font-family: var(--font-family-body);
+  font-size: var(--fs-text-sm); /* 14px */
+  line-height: var(--lh-text-sm); /* 20px */
+}
+
+.text-xs {
+  font-family: var(--font-family-body);
+  font-size: var(--fs-text-xs); /* 12px */
+  line-height: var(--lh-text-xs); /* 18px */
+}
+
+/* =========================================
+   FONT WEIGHT UTILITIES
+   (thay cho các __Regular / __Medium / __Bold)
+   ========================================= */
+
+.fw-light {
+  font-weight: var(--fw-light); /* 300 */
+}
+.fw-regular {
+  font-weight: var(--fw-regular); /* 400 */
+}
+
+.fw-medium {
+  font-weight: var(--fw-medium); /* 500 */
+}
+
+.fw-semibold {
+  font-weight: var(--fw-semibold); /* 600 */
+}
+
+.fw-bold {
+  font-weight: var(--fw-bold); /* 700 */
+}
+
+
+/* =========================================
+   SHADOW UTILITIES
+   (dùng cho button, card, v.v.)
+   ========================================= */
+
+.shadow-xs {
+  box-shadow: 0px 1px 2px rgba(10, 13, 18, 0.05);
+}
+
+.shadow-xs-skeuomorphic {
+  box-shadow:
+    0px 1px 2px rgba(10, 13, 18, 0.05),
+    inset 0px -2px 0px rgba(10, 13, 18, 0.05),
+    inset 0px 0px 0px 1px rgba(10, 13, 18, 0.18);
+}
+
+.shadow-sm {
+  box-shadow:
+    0px 1px 2px -1px rgba(10, 13, 18, 0.1),
+    0px 1px 3px rgba(10, 13, 18, 0.1);
+}
+
+.shadow-md {
+  box-shadow:
+    0px 2px 4px -2px rgba(10, 13, 18, 0.06),
+    0px 4px 6px -1px rgba(10, 13, 18, 0.1);
+}
+
+.shadow-lg {
+  box-shadow:
+    0px 2px 2px -1px rgba(10, 13, 18, 0.04),
+    0px 4px 6px -2px rgba(10, 13, 18, 0.03),
+    0px 12px 16px -4px rgba(10, 13, 18, 0.08);
+}
+
+.shadow-xl {
+  box-shadow:
+    0px 3px 3px -1.5px rgba(10, 13, 18, 0.04),
+    0px 8px 8px -4px rgba(10, 13, 18, 0.03),
+    0px 20px 24px -4px rgba(10, 13, 18, 0.08);
+}
+
+.shadow-2xl {
+  box-shadow:
+    0px 4px 4px -2px rgba(10, 13, 18, 0.04),
+    0px 24px 48px -12px rgba(10, 13, 18, 0.18);
+}
+
+.shadow-3xl {
+  box-shadow:
+    0px 5px 5px -2.5px rgba(10, 13, 18, 0.04),
+    0px 32px 64px -12px rgba(10, 13, 18, 0.14);
+}
+
+:root {
+  --header-height: 72px;
+}
+
+/* ============================
+   RESPONSIVE GLOBAL
+============================ */
+
+/* Mobile & tablet: giảm padding hai bên */
+@media (max-width: 768px) {
+  .container {
+    padding-left: var(--container-padding-mobile);
+    padding-right: var(--container-padding-mobile);
+  }
+}

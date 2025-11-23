@@ -1,0 +1,148 @@
+/* ======================
+   BASE BUTTON
+====================== */
+
+.buttonBase {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-sm);                /* 6px */
+  padding: var(--spacing-lg) var(--spacing-xl); /* 12px 16px */
+  border-radius: var(--radius-xs);       /* corner */
+  border: 1px solid transparent;
+  box-shadow: 0px 1px 2px rgba(10, 13, 18, 0.05); /* shadow-xs */
+  cursor: pointer;
+
+  font-family: var(--font-family-body);
+  font-size: var(--fs-text-md);          /* 16px */
+  line-height: var(--lh-text-md);        /* 24px */
+  font-weight: var(--fw-regular);
+  /* letter-spacing: 0.08em; */
+  text-transform: uppercase;
+
+  background-color: transparent;
+  color: var(--text-brand-primary);
+
+  transition:
+    background-color 0.16s ease-out,
+    color 0.16s ease-out,
+    box-shadow 0.16s ease-out,
+    transform 0.08s ease-out;
+}
+
+/* focus ring dùng token */
+.buttonBase:focus-visible {
+  outline: 2px solid var(--effects-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Label text (cho phép control riêng nếu cần sau này) */
+.label {
+  white-space: nowrap;
+}
+
+/* Icon wrapper dùng chung (white/brand) – icon luôn hiện */
+.iconWrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CTA icon wrapper – ẩn lúc đầu, hover mới hiện */
+.iconWrapperCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateX(-4px);
+  transition:
+    opacity 0.18s ease-out,
+    transform 0.18s ease-out,
+    max-width 0.18s ease-out;
+}
+
+/* ======================
+   VARIANT: CTA
+   (Hero button – arrow xuất hiện khi hover)
+====================== */
+
+.buttonCta {
+  background-color: var(--components-buttons-bg-primary); /* trắng */
+  color: var(--text-brand-primary);                       /* brand-500 */
+  border-color: var(--color-neutral-300);
+}
+
+/* Hover: đổi bg sang brand, text trắng, icon trượt vào */
+.buttonCta:hover {
+  background-color: var(--components-buttons-bg-primary); /* brand-500 */
+  color: var(--text-brand-primary);                                  /* trắng */
+  box-shadow:
+    0px 2px 4px -2px rgba(10, 13, 18, 0.06),
+    0px 4px 6px -1px rgba(10, 13, 18, 0.1); /* shadow-md */
+}
+
+.buttonCta:hover .iconWrapperCta,
+.buttonCta:focus-visible .iconWrapperCta {
+  max-width: 24px;
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Pressing: tối hơn chút, hơi “nhấn” xuống */
+.buttonCta:active {
+  background-color: var(--color-neutral-200);
+  transform: translateY(1px);
+  box-shadow:
+    0px 1px 2px -1px rgba(10, 13, 18, 0.1),
+    0px 1px 3px rgba(10, 13, 18, 0.1); /* shadow-sm */
+}
+
+/* ======================
+   VARIANT: WHITE
+   (button nền trắng dùng trong site)
+====================== */
+
+.buttonWhite {
+  background-color: var(--components-buttons-bg-primary); /* trắng */
+  color: var(--text-brand-primary);
+  border-color: var(--color-neutral-300);
+}
+
+.buttonWhite:hover {
+  background-color: var(--components-buttons-bg-primary_hover); 
+  color: var(--text-on-brand_hover);
+  box-shadow:
+    0px 2px 4px -2px rgba(10, 13, 18, 0.06),
+    0px 4px 6px -1px rgba(10, 13, 18, 0.1);
+}
+
+.buttonWhite:active {
+  background-color: var(--components-buttons-bg-primary_pressing);
+  color: var(--text-on-brand);
+  transform: translateY(1px);
+}
+
+/* ======================
+   VARIANT: BRAND
+   (button nền brand đỏ)
+====================== */
+
+.buttonBrand {
+  background-color: var(--components-buttons-bg-brand); /* brand-500 */
+  color: var(--text-on-brand);                          /* trắng */
+  border-color: var(--border-brand);
+}
+
+.buttonBrand:hover {
+  background-color: var(--components-buttons-bg-brand_hover);
+  box-shadow:
+    0px 2px 4px -2px rgba(10, 13, 18, 0.06),
+    0px 4px 6px -1px rgba(10, 13, 18, 0.1);
+}
+
+.buttonBrand:active {
+  background-color: var(--components-buttons-bg-brand_pressing);
+  transform: translateY(1px);
+}

@@ -1,0 +1,48 @@
+/* src/components/scrolling-banner/ScrollingBanner.module.css */
+
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-brand-500);
+  color: var(--color-white);
+}
+
+/* Băng chạy bên trong */
+.marqueeInner {
+  display: flex;
+  width: max-content;
+  /* thời gian 20s tuỳ bạn tăng/giảm cho nhanh/chậm */
+  animation: marquee-scroll 20s linear infinite;
+}
+
+/* Mỗi “track” là 1 dãy text nối nhau */
+.marqueeGroup {
+  display: flex;
+}
+
+/* Style cho từng đoạn text */
+.item {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--fs-text-lg);
+  line-height: var(--lh-text-lg);
+  font-weight: var(--fw-regular);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 12px 24px;
+  white-space: nowrap;
+}
+
+.dot {
+  margin-left: 4px;
+}
+
+/* Keyframe: kéo cả băng đi -50%, vì ta có 2 group giống nhau */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}

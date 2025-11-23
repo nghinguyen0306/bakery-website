@@ -1,0 +1,251 @@
+.footer {
+  border-top: 1px solid var(--border-primary);
+  background-color: var(--color-white);
+}
+
+/* Lưới 4 / (2 gap) / 6 như Figma */
+.footerGrid {
+  padding-top: var(--spacing-4xl);   /* lớn một chút cho thoáng */
+  padding-bottom: var(--spacing-3xl);
+  row-gap: var(--spacing-3xl);
+}
+
+.leftCol {
+  grid-column: 1 / span 4;   /* 4 cột đầu */
+  display: flex;
+  flex-direction: column;
+}
+
+.rightCol {
+  grid-column: 7 / span 6;   /* bắt đầu từ cột 7, chừa cột 5–6 làm gap */
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ========== LEFT COLUMN ========== */
+
+.block {
+  margin-bottom: var(--spacing-5xl); /* spacing-7xl giữa các khối như Figma */
+}
+
+.leftHeading {
+  color: var(--color-brand-500);
+  margin-bottom: var(--spacing-3xl); /* spacing-3xl dưới heading */
+}
+
+.addressLine {
+  color: var(--color-brand-400);
+}
+
+.addressLine + .addressLine {
+  margin-top: var(--spacing-xs);
+}
+
+/* Social icons */
+.socialRow {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+}
+
+.socialButton {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.socialButton img,
+.socialButton svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.socialButton:hover img {
+  opacity: 0.8;
+}
+
+.copyText {
+  color: var(--color-brand-400);
+}
+
+/* ========== RIGHT COLUMN (newsletter) ========== */
+.emailError {
+  margin-top: var(--spacing-2);
+  margin-bottom: var(--spacing-4);
+  color: var(--color-error-600);
+}
+
+.newsletterTitle {
+  color: var(--color-brand-500);
+  max-width: var(--width-lg); /* cho text không quá dài */
+  margin-bottom: var(--spacing-6xl);
+}
+
+.emailRow {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border-primary);
+  padding-bottom: var(--spacing-2);
+  margin-bottom: var(--spacing-4);
+}
+
+.emailInput {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-family-body);
+  font-size: var(--fs-text-sm);
+  line-height: var(--lh-text-sm);
+  color: var(--color-brand-500);
+  padding: 0;
+}
+
+.emailInput::placeholder {
+  color: var(--color-brand-500);
+}
+
+.emailSubmit {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-left: var(--spacing-2);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s ease-out, filter 0.15s ease-out;
+}
+
+.emailSubmit img,
+.emailSubmit svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+/* Hover: "thụt lùi" nhẹ về sau (dịch sang trái nhẹ) */
+.emailSubmit:hover {
+  transform: translateX(-2px);
+}
+
+/* Pressing: đậm hơn + nhích lại nhẹ */
+.emailSubmit:active {
+  transform: translateX(-1px) scale(0.98);
+  filter: brightness(0.85);
+}
+
+.newsletterDesc {
+  color: var(--color-brand-400);
+  max-width: var(--paragraph-max-width);
+}
+
+/* ========== FOOTER LOGO ========== */
+
+.footerLogoWrapper {
+  margin-top: var(--spacing-6xl);
+}
+
+.footerLogoImage {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+/* ========== MODAL ========== */
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 40; /* cao hơn header & mobile menu */
+}
+
+.modalContent {
+  background-color: var(--color-white);
+  padding: var(--spacing-5xl);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+  max-width: 420px;
+  width: calc(100% - 2 * var(--container-padding-mobile));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.modalTitle {
+  color: var(--color-brand-500);
+  margin-bottom: var(--spacing-3);
+}
+
+.modalBody {
+  color: var(--color-neutral-700);
+  margin-bottom: var(--spacing-4);
+  text-align: center;
+}
+
+.modalButton {
+  padding: var(--spacing-2) var(--spacing-4);
+  border-radius: var(--radius-full);
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-family-body);
+  font-size: var(--fs-text-sm);
+  font-weight: var(--fw-medium);
+  background-color: var(--bg-brand-solid);
+  color: var(--text-on-brand);
+  transition: background-color 0.15s ease-out, transform 0.1s ease-out;
+}
+
+.modalButton:hover {
+  background-color: var(--bg-brand-solid_hover);
+}
+
+.modalButton:active {
+  transform: translateY(1px);
+}
+
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 1024px) {
+  .footerGrid {
+    padding-top: var(--spacing-6xl);
+    padding-bottom: var(--spacing-6xl);
+  }
+
+  .leftCol,
+  .rightCol {
+    grid-column: span 12;
+  }
+
+  .rightCol {
+    margin-top: var(--spacing-6xl);
+  }
+
+  .newsletterTitle {
+    max-width: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .footerGrid {
+    row-gap: var(--spacing-5xl);
+  }
+
+  .newsletterTitle {
+    font-size: var(--fs-display-md);
+    line-height: var(--lh-display-md);
+  }
+}

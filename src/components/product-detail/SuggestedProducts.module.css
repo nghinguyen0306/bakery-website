@@ -1,0 +1,102 @@
+/* src/components/product-detail/SuggestedProducts.module.css */
+
+.wrapper {
+  margin-top: 72px;
+  margin-bottom: 80px;
+
+  /* trạng thái trước khi hiện */
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+/* khi đã vào viewport */
+.wrapperVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.headerRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.title {
+  color: var(--color-brand-500);
+}
+
+/* Vùng scroll + nút điều hướng */
+.scrollerWrapper {
+  position: relative;
+}
+
+/* Thanh scroll ngang ẩn scrollbar */
+.scroller {
+  overflow-x: auto;
+  overflow-y: hidden;
+  display: flex;
+  gap: 24px;
+  scroll-behavior: smooth;
+  padding-bottom: 12px;
+}
+
+/* Ẩn scrollbar */
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+.scroller {
+  -ms-overflow-style: none; /* IE/Edge */
+  scrollbar-width: none;    /* Firefox */
+}
+
+/* Card mặc định (chưa hiện) */
+.cardItem {
+  flex: 0 0 320px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* Card khi visible */
+.cardItemVisible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Nút mũi tên góc dưới bên phải */
+.navButtons {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 8px;
+}
+
+.navButton {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid var(--border-primary);
+  background: var(--color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  transition: background 0.2s ease, transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.navButton:hover {
+  background: var(--color-neutral-100);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+.navButton:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.06);
+}

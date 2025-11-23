@@ -1,0 +1,134 @@
+.hero {
+  position: relative;
+  width: 100%;
+  /* Cao gần full viewport để hero “ăn” hết màn hình */
+  min-height: clamp(640px, 90vh, 880px);
+  color: var(--color-white);
+  overflow: hidden;
+}
+
+/* Lớp chứa ảnh full-width */
+.heroMedia {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* MỖI ảnh là một layer, mặc định ẩn */
+.heroImage {
+  object-fit: cover;
+  opacity: 0;
+  transform: translateX(8px);
+  transition:
+    opacity 0.6s ease-out,
+    /* transform 0.6s ease-out; */
+}
+
+/* Slide đang active: hiện lên, trượt nhẹ từ phải sang */
+.heroImageActive {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Gradient từ trên trong suốt xuống dưới tối 50% */
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 2%,
+    rgba(0, 0, 0, 0.5) 100%
+  );
+}
+
+/* Khối content nằm trong container, căn dưới trái */
+.heroContent {
+  position: relative;
+  z-index: 1;
+  min-height: clamp(640px, 90vh, 880px);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: var(--spacing-8xl);
+  padding-bottom: var(--spacing-8xl);
+}
+
+.heroTextBlock {
+  max-width: 560px;
+}
+
+/* chỉnh spacing heading */
+.heroHeading {
+  margin-top: var(--spacing-3);
+  margin-bottom: var(--spacing-6);
+}
+
+/* Dòng CTA */
+.heroCtaRow {
+  display: flex;
+  align-items: center;
+}
+
+/* Dots slider dưới cùng bên phải */
+.heroDots {
+  margin-top: var(--spacing-6);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacing-3);
+  align-self: flex-end;
+}
+
+.dot {
+  width: 48px;
+  height: 4px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  background-color: var(--color-neutral-400);
+  opacity: 0.8;
+  transition: background-color 0.15s ease-out, opacity 0.15s ease-out;
+}
+
+.dotActive {
+  background-color: var(--color-white);
+  opacity: 1;
+}
+
+/* ====== Responsive ====== */
+
+@media (max-width: 1024px) {
+  .heroContent {
+    padding-top: var(--spacing-7xl);
+    padding-bottom: var(--spacing-7xl);
+  }
+
+  .heroTextBlock {
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 520px;
+  }
+
+  .heroContent {
+    justify-content: flex-end;
+    padding-top: var(--spacing-6xl);
+    padding-bottom: var(--spacing-6xl);
+  }
+
+  .heroHeading {
+    margin-bottom: var(--spacing-4);
+  }
+
+  .heroDots {
+    margin-top: var(--spacing-4);
+  }
+
+  .dot {
+    width: 32px;
+  }
+}

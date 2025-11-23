@@ -1,0 +1,50 @@
+.card {
+  display: block;
+  grid-column: span 4;
+  text-decoration: none;
+  color: inherit;
+}
+
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 384 / 480; /* giữ đúng tỉ lệ Figma */
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.image {
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .image {
+  transform: scale(1.03);
+}
+
+.infoBox {
+  
+  margin-top: -40px;
+  margin-left: 24px;
+  margin-right: 24px;
+
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+
+  padding: var(--spacing-4) var(--spacing-5);
+  border-radius: var(--radius-sm);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.infoBox h3 {
+  color: var(--color-brand-500);
+}
+
+@media (max-width: 768px) {
+  .card {
+    grid-column: span 12;
+  }
+}

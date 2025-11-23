@@ -1,0 +1,342 @@
+
+
+/* ===== Colors Base ===== */
+:root {
+  /* Brand scale */
+  --color-brand-100: #e4c5c5;
+  --color-brand-200: #dab1b1;
+  --color-brand-300: #c88989;
+  --color-brand-400: #b56262;
+  --color-brand-500: #a33b3b;
+  --color-brand-600: #822f2f;
+  --color-brand-700: #622323;
+  --color-brand-800: #411818;
+  --color-brand-900: #311212;
+
+  /* Semantic colors */
+  --color-error-100: #fee4e2;
+  --color-error-200: #fecdca;
+  --color-error-300: #fda29b;
+  --color-error-400: #f97066;
+  --color-error-500: #f04438;
+  --color-error-600: #d92d20;
+  --color-error-700: #b42318;
+  --color-error-800: #912018;
+  --color-error-900: #7a271a;
+
+  --color-warning-100: #fef0c7;
+  --color-warning-200: #fedf89;
+  --color-warning-300: #fec84b;
+  --color-warning-400: #fdb022;
+  --color-warning-500: #f79009;
+  --color-warning-600: #dc6803;
+  --color-warning-700: #b54708;
+  --color-warning-800: #93370d;
+  --color-warning-900: #7a2e0e;
+
+  --color-success-100: #dcfae6;
+  --color-success-200: #abefc6;
+  --color-success-300: #75e0a7;
+  --color-success-400: #47cd89;
+  --color-success-500: #17b26a;
+  --color-success-600: #079455;
+  --color-success-700: #067647;
+  --color-success-800: #085d3a;
+  --color-success-900: #074d31;
+
+  /* Neutral / greys */
+  --color-neutral-100: #f5f5f5;
+  --color-neutral-200: #e9eaeb;
+  --color-neutral-300: #d5d7da;
+  --color-neutral-400: #a4a7ae;
+  --color-neutral-500: #717680;
+  --color-neutral-600: #535862;
+  --color-neutral-700: #414651;
+  --color-neutral-800: #252b37;
+  --color-neutral-900: #181d27;
+
+  /* Base */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: rgba(255,255,255,0);
+}
+
+/* ===== Spacing scale Base (px) ===== */
+:root{
+  --spacing-0: 0px;
+  --spacing-0_5: 2px;
+  --spacing-1: 4px;
+  --spacing-1_5: 6px;
+  --spacing-2: 8px;
+  --spacing-3: 12px;
+  --spacing-4: 16px;
+  --spacing-5: 20px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+  --spacing-10: 40px;
+  --spacing-12: 48px;
+  --spacing-16: 64px;
+  --spacing-20: 80px;
+  --spacing-24: 96px;
+  --spacing-32: 128px;
+  --spacing-40: 160px;
+  --spacing-48: 192px;
+  --spacing-64: 256px;
+  --spacing-80: 320px;
+  --spacing-96: 384px;
+  --spacing-120: 480px;
+  --spacing-140: 560px;
+  --spacing-160: 640px;
+  --spacing-180: 720px;
+  --spacing-192: 768px;
+  --spacing-256: 1024px;
+  --spacing-320: 1280px;
+  --spacing-360: 1440px;
+  --spacing-400: 1600px;
+  --spacing-480: 1920px;
+}
+
+/* ====================================================== */
+/* COLLECTION 1: Color modes */
+:root {
+  /* Background */
+  
+  --bg-error-primary: var(--color-error-100);
+  --bg-error-solid: var(--color-error-600);
+
+  --bg-success-primary: var(--color-success-100);
+  --bg-success-solid: var(--color-success-600);
+
+  --bg-warning-primary: var(--color-warning-100);
+  --bg-warning-solid: var(--color-warning-600);
+
+  --bg-primary: var(--color-white);
+  --bg-primary_hover: var(--color-neutral-100);
+
+  --bg-brand-solid: var(--color-brand-500);
+  --bg-brand-solid_hover: var(--color-brand-600);
+
+  /* Text */
+  --text-brand-primary: var(--color-brand-500);
+  --text-brand-primary_hover: var(--color-brand-600);
+
+  --text-on-brand: var(--color-white);
+  --text-on-brand_hover: var(--color-white);
+
+  --text-success-primary: var(--color-success-600);
+  --text-success-primary_hover: var(--color-success-700);
+
+  --text-warning-primary: var(--color-warning-600);
+  --text-warning-primary_hover: var(--color-warning-700);
+
+  --text-error-primary: var(--color-error-600);
+  --text-error-primary_hover: var(--color-error-700);
+
+  /* Borders */
+  --border-brand: var(--color-brand-500);
+  --border-primary: var(--color-brand-400);
+}
+
+
+:root {
+  /* Icons */
+
+  --components-icons-fg-brand_on-brand: var(--color-white);
+  --components-icons-fg-brand: var(--color-brand-500);
+
+    /* Buttons */
+  /* Destructive button icons */
+  --components-buttons-destructive-primary-icon: var(--color-error-300);
+  --components-buttons-destructive-primary-icon_hover: var(--color-error-200);
+
+  /* Primary button icons */
+  --components-buttons-primary-icon: var(--color-brand-400);
+  --components-buttons-primary-icon_hover: var(--color-brand-300);
+
+  /* Primary button backgrounds */
+  --components-buttons-bg-primary: var(--color-white);
+  --components-buttons-bg-primary_hover: var(--color-brand-500);
+  --components-buttons-bg-primary_pressing: var(--color-brand-600);
+
+  /* Brand button backgrounds */
+  --components-buttons-bg-brand: var(--color-brand-500);
+  --components-buttons-bg-brand_hover: var(--color-brand-600);
+  --components-buttons-bg-brand_pressing: var(--color-brand-600);
+
+
+}
+
+/* Effect Shadows */
+:root {
+
+  /*FOCUS RING TOKENS*/
+  --effects-focus-ring: var(--color-brand-500);          /* default */
+  --effects-focus-ring-error: var(--color-error-500);     /* error state */
+
+  /* SHADOW TOKENS */
+
+  /* XS */
+  --effects-shadow-xs: rgba(10, 13, 18, 0.05);
+
+  /* SM */
+  --effects-shadow-sm_01: rgba(10, 13, 18, 0.10);
+  --effects-shadow-sm_02: rgba(10, 13, 18, 0.10);
+
+  /* MD */
+  --effects-shadow-md_01: rgba(10, 13, 18, 0.10);
+  --effects-shadow-md_02: rgba(10, 13, 18, 0.06);
+
+  /* LG */
+  --effects-shadow-lg_01: rgba(10, 13, 18, 0.08);
+  --effects-shadow-lg_02: rgba(10, 13, 18, 0.03);
+  --effects-shadow-lg_03: rgba(10, 13, 18, 0.04);
+
+  /* XL */
+  --effects-shadow-xl_01: rgba(10, 13, 18, 0.08);
+  --effects-shadow-xl_02: rgba(10, 13, 18, 0.03);
+  --effects-shadow-xl_03: rgba(10, 13, 18, 0.04);
+
+  /* 2XL */
+  --effects-shadow-2xl_01: rgba(10, 13, 18, 0.18);
+  --effects-shadow-2xl_02: rgba(10, 13, 18, 0.04);
+
+  /* 3XL */
+  --effects-shadow-3xl_01: rgba(10, 13, 18, 0.14);
+  --effects-shadow-3xl_02: rgba(10, 13, 18, 0.04);
+
+  /* Skeumorphic (special shadows) */
+  --effects-shadow-skeumorphic-inner: rgba(10, 13, 18, 0.05);
+  --effects-shadow-skeumorphic-inner-border: rgba(10, 13, 18, 0.18);
+}
+
+/* ====================================================== */
+/* COLLECTION 2: RADIUS */
+:root {
+    --radius-none: 0px;
+  --radius-xxs: 2px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+  --radius-4xl: 24px;
+  --radius-full: 9999px;
+}
+
+/* ====================================================== */
+/* COLLECTION 3: SPACING */
+:root{
+  --spacing-none: var(--spacing-0);
+  --spacing-xxs: var(--spacing-0_5);
+  --spacing-xs: var(--spacing-1);
+  --spacing-sm: var(--spacing-1_5);
+  --spacing-md: var(--spacing-2);
+  --spacing-lg: var(--spacing-3);
+  --spacing-xl: var(--spacing-4);
+  --spacing-2xl: var(--spacing-5);
+  --spacing-3xl: var(--spacing-6);
+  --spacing-4xl: var(--spacing-8);
+  --spacing-5xl: var(--spacing-10);
+  --spacing-6xl: var(--spacing-12);
+  --spacing-7xl: var(--spacing-16);
+  --spacing-8xl: var(--spacing-20);
+  --spacing-9xl: var(--spacing-24);
+  --spacing-10xl: var(--spacing-32);
+  --spacing-11xl: var(--spacing-40);
+}
+
+/* ====================================================== */
+/* COLLECTION 4: WIDTH */
+:root{
+      --paragraph-max-width: var(--spacing-180);
+  --width-xs: var(--spacing-96);
+  --width-sm: var(--spacing-120);
+  --width-md: var(--spacing-140);
+  --width-lg: var(--spacing-160);
+  --width-xl: var(--spacing-192);
+  --width-2xl: var(--spacing-256);
+  --width-3xl: var(--spacing-320);
+  --width-4xl: var(--spacing-360);
+  --width-5xl: var(--spacing-400);
+  --width-6xl: var(--spacing-480);
+}
+
+/* ====================================================== */
+/* COLLECTION 5: CONTAINERS */
+:root{
+      --container-max-width-desktop: var(--spacing-320);
+  --container-padding-desktop: var(--spacing-8);
+  --container-padding-mobile: var(--spacing-4);
+  --grid-columns: 12;
+}
+
+/* ====================================================== */
+/* COLLECTION 6: TYPOGRAPHY */
+/* Font families: set these to the actual font-family stack in globals.css if using webfonts */
+:root {
+  --font-family-body: "Lexend", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --font-family-display: "Fraunces", Georgia, "Times New Roman", serif;
+
+  /* Font sizes (px) */
+  --fs-display-2xl: 72px;
+  --fs-display-xl: 60px;
+  --fs-display-lg: 48px;
+  --fs-display-md: 36px;
+  --fs-display-sm: 30px;
+  --fs-display-xs: 24px;
+
+  --fs-text-xl: 20px;
+  --fs-text-lg: 18px;
+  --fs-text-md: 16px;
+  --fs-text-sm: 14px;
+  --fs-text-xs: 12px;
+
+  /* Line heights (px) */
+  --lh-display-2xl: 90px;
+  --lh-display-xl: 72px;
+  --lh-display-lg: 60px;
+  --lh-display-md: 44px;
+  --lh-display-sm: 38px;
+  --lh-display-xs: 32px;
+
+  --lh-text-xl: 30px;
+  --lh-text-lg: 28px;
+  --lh-text-md: 24px;
+  --lh-text-sm: 20px;
+  --lh-text-xs: 18px;
+
+  /* Font weight tokens (strings kept for reference; use numeric values in CSS rules) */
+  --fw-light: 300;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+}
+
+/* ===== Effects / Shadows =====
+:root {
+  --shadow-xs: 0 1px 2px rgba(10,13,18,0.05);
+  --shadow-sm-01: 0 2px 8px rgba(10,13,18,0.10);
+  --shadow-sm-02: 0 2px 6px rgba(10,13,18,0.10);
+  --shadow-md-01: 0 8px 24px rgba(10,13,18,0.10);
+  --shadow-lg-01: 0 16px 40px rgba(10,13,18,0.08);
+  --shadow-xl-01: 0 24px 60px rgba(10,13,18,0.08);
+  --shadow-xl-02: 0 24px 60px rgba(10,13,18,0.03);
+  --shadow-3xl-01: 0 32px 80px rgba(10,13,18,0.14);
+  --shadow-skeumorphic-inner: inset 0 -2px 0 rgba(10,13,18,0.05);
+  --shadow-skeumorphic-inner-border: inset 0 0 0 1px rgba(10,13,18,0.18);
+} */
+
+/* ===== Component tokens (example mappings from exported values) ===== */
+
+
+/* ===== Semantic aliases (convenience) ===== */
+:root {
+  --bg-default: var(--color-white);
+  --text-default: var(--color-neutral-900);
+  --muted: var(--color-neutral-500);
+  --brand: var(--color-brand-500);
+  --brand-dark: var(--color-brand-700);
+}

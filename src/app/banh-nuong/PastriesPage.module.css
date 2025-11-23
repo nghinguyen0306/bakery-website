@@ -1,0 +1,74 @@
+/* Hero chung cho category "Bánh theo mùa" */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 420px;
+  margin-top: calc(-1 * var(--header-height));
+  color: var(--color-white);
+  overflow: hidden;
+}
+
+/* Ảnh tràn full màn */
+.heroMedia {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.heroImage {
+  object-fit: cover;
+}
+
+/* Gradient từ dưới lên để làm nổi text */
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.05) 0%,
+    rgba(0, 0, 0, 0.65) 100%
+  );
+}
+
+/* Text trong container, căn dưới trái giống Figma */
+.heroContent {
+  position: relative;
+  z-index: 1;
+
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  padding-top: var(--spacing-8xl);
+  padding-bottom: var(--spacing-8xl);
+  max-width: var(--width-xl);
+}
+
+.heroContent h1 {
+  margin-bottom: var(--spacing-4);
+}
+
+.heroContent p {
+  max-width: var(--width-lg);
+}
+
+/* Section danh sách sản phẩm phía dưới */
+.listSection {
+  padding-top: var(--spacing-8xl);
+  padding-bottom: var(--spacing-9xl);
+  background-color: var(--color-white);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero {
+    min-height: 320px;
+  }
+
+  .heroContent {
+    min-height: 320px;
+    padding-top: var(--spacing-6xl);
+    padding-bottom: var(--spacing-6xl);
+  }
+}

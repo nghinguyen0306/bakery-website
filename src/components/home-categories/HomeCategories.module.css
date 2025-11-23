@@ -1,0 +1,109 @@
+.section {
+  padding-top: var(--spacing-6xl);
+  padding-bottom: var(--spacing-10xl);
+}
+
+.header {
+  margin-bottom: var(--spacing-6);
+  text-align: center;
+  color: var(--color-brand-500);
+}
+
+/* Mỗi card chiếm 4 cột trong layout-grid-12 */
+.card {
+  grid-column: span 4;
+
+  /* trạng thái trước khi xuất hiện */
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+/* Khi section visible -> thêm class này để animate */
+.cardVisible {
+  animation: fadeUp 0.4s ease-out forwards;
+  animation-delay: var(--cardDelay, 0ms);
+}
+
+/* Link bọc cả card */
+.cardLink {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Khung ảnh cao, bo góc, overflow hidden để info box nằm TRONG ảnh */
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 5; /* gần giống 384 x 654 */
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+/* Ảnh */
+.image {
+  object-fit: cover;
+  transition: transform 0.25s ease-out;
+}
+
+/* Info box nằm chồng lên phần dưới của ảnh */
+.infoBox {
+  position: absolute;
+  left: var(--spacing-4);
+  right: var(--spacing-4);
+  bottom: var(--spacing-4);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-3);
+
+  padding: var(--spacing-3) var(--spacing-4);
+  border-radius: var(--radius-md);
+  background-color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+}
+
+/* Icon mũi tên – không border */
+.arrow {
+  flex-shrink: 0;
+}
+
+/* Hover nhẹ: zoom ảnh và nâng info box một chút */
+.cardLink:hover .image {
+  transform: scale(1.03);
+}
+
+.cardLink:hover .infoBox {
+  transform: translateY(-2px);
+}
+
+/* Animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .card {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    grid-column: span 12;
+  }
+
+  .infoBox {
+    left: var(--spacing-3);
+    right: var(--spacing-3);
+  }
+}

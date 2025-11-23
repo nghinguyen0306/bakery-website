@@ -1,0 +1,111 @@
+/* src/components/product-card/ProductCard.module.css */
+
+.card {
+  grid-column: span 4; /* mỗi card chiếm 4 cột trong layout-grid-12 */
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+/* Link bọc phần image để có thể click vào trang chi tiết */
+.imageLink {
+  text-decoration: none;
+  color: inherit;
+  
+}
+
+/* Khung ảnh: giữ tỉ lệ, bo góc, overflow hidden */
+.imageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3; /* gần giống 384x288; nếu muốn vuông thì để 1 / 1 */
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+/* Ảnh sản phẩm */
+.image {
+  object-fit: cover;
+  transition: transform 0.25s ease-out;
+    z-index: 1; 
+}
+
+/* Badge "MỚI" / label góc phải */
+/* --- BADGE "MỚI" --- */
+.badge {
+  position: absolute;
+  top: var(--spacing-2);
+  right: var(--spacing-2);
+  padding: var(--spacing-md) var(--spacing-2xl);
+  border-radius: 2px;
+  background-color: var(--bg-brand-solid);
+  color: var(--text-on-brand);
+  font-size: var(--fs-text-sm);
+  line-height: var(--lh-text-sm);
+  font-weight: var(--fw-regular);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  opacity: 1;
+  transform: translateY(0);
+
+  z-index: 2;               /* nằm trên ảnh */
+  pointer-events: none;     /* để click không bị cản */
+}
+
+
+/* Nút add to cart – overlay dưới ảnh, mặc định ẩn */
+.addToCart {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--spacing-4);
+  padding: 0 var(--spacing-4);
+
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+  pointer-events: none; /* tránh bắt click khi đang ẩn */
+}
+
+.addToCartButton {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Hover card: zoom ảnh nhẹ + hiện button trắng */
+.card:hover .image {
+  transform: scale(1.03);
+}
+
+.card:hover .addToCart {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+   z-index: 2;        
+  
+}
+
+/* Phần info dưới ảnh */
+.info {
+  text-align: center;
+  color: var(--color-brand-500);
+  text-transform: uppercase;
+}
+
+.info p {
+  margin-top: var(--spacing-1);
+}
+
+/* Responsive: màn nhỏ hơn thì mỗi card chiếm 6 hoặc 12 cột tùy bạn */
+@media (max-width: 1024px) {
+  .card {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    grid-column: span 12;
+  }
+}

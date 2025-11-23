@@ -1,0 +1,313 @@
+.headerInner {
+  /* kết hợp với .container + .layout-grid-12 */
+  padding-top: 10px;
+  padding-bottom: 10px;
+  align-items: center;
+}
+
+/* === DESKTOP (mặc định) === */
+
+.menuToggle {
+  display: none; /* chỉ hiện ở <=1024px */
+}
+
+/* 3/8/1 columns như Figma */
+.logo {
+  grid-column: span 3;
+  display: flex;
+  align-items: center;
+}
+
+.logoImage {
+  display: block;
+  width: 212px;
+  height: auto;
+}
+
+.nav {
+  grid-column: span 8;
+  display: flex;
+  justify-content: center;
+  gap: 56px;
+}
+
+.cart {
+  grid-column: span 1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Nav link desktop */
+.navLink {
+  position: relative;
+  font-family: var(--font-family-body);
+  font-size: var(--fs-text-sm);
+  line-height: var(--lh-text-sm);
+  font-weight: var(--fw-medium);
+  text-transform: uppercase;
+  color: var(--color-brand-500);
+  text-decoration: none;
+}
+
+.navLink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  height: 2px;
+  width: 0;
+  background-color: var(--color-brand-500);
+  transition: width 0.18s ease-out;
+}
+
+.navLink:hover::after {
+  width: 100%;
+}
+
+.navLinkActive::after {
+  width: 100%;
+}
+
+/* Cart button (tạm thời) */
+.cartButton {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.cartBadge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--bg-brand-solid);
+  color: var(--text-on-brand);
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cartButton img,
+.cartButton svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
+
+.cartButton:hover img {
+  opacity: 0.8;
+}
+
+
+
+/* Ẩn hẳn mobile menu ở desktop */
+.mobileMenu {
+  display: none;
+}
+
+/* === BREAKPOINT: TABLET & MOBILE (<= 1024px) === */
+
+@media (max-width: 1024px) {
+  .headerInner {
+    /* override grid: chuyển sang flex row */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  /* Hamburger hiển thị */
+  .menuToggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    padding: 0;
+    margin-right: var(--spacing-3);
+    cursor: pointer;
+  }
+
+  .menuIcon,
+  .menuIcon::before,
+  .menuIcon::after {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background-color: var(--color-brand-500);
+    border-radius: 2px;
+    position: relative;
+  }
+
+  .menuIcon::before,
+  .menuIcon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .menuIcon::before {
+    top: -6px;
+  }
+
+  .menuIcon::after {
+    top: 6px;
+  }
+
+  /* Logo giữa */
+  .logo {
+    grid-column: auto;
+    flex: 1;
+    justify-content: center;
+  }
+
+  /* Ẩn nav ngang desktop */
+  .nav {
+    display: none;
+  }
+
+  .cart {
+    grid-column: auto;
+    justify-content: flex-end;
+  }
+
+  /* ===== MOBILE MENU OVERLAY (panel + backdrop, có slide) ===== */
+  .mobileMenu {
+    position: fixed;
+    inset: 0;
+    z-index: 20;               /* cao hơn header */
+    display: block;            /* override display:none ở desktop */
+    opacity: 0;                /* mặc định ẩn */
+    pointer-events: none;      /* không nhận click khi đóng */
+    transition: opacity 0.2s ease-out;
+  }
+
+  .mobileMenuOpen {
+    opacity: 1;
+    pointer-events: auto;      /* mở thì mới cho click */
+  }
+
+  /* lớp mờ phủ toàn màn */
+  .mobileMenuBackdrop {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    transition: opacity 0.2s ease-out;
+  }
+
+  .mobileMenuOpen .mobileMenuBackdrop {
+    opacity: 1;
+  }
+
+  /* panel trắng bên trái – slide in/out */
+  .mobileMenuPanel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: min(80vw, 420px);   /* ~2/3 chiều rộng */
+    background-color: var(--color-white);
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+
+    transform: translateX(-100%);       /* ẩn ngoài màn hình trái */
+    transition: transform 0.25s ease-out;
+  }
+
+  .mobileMenuOpen .mobileMenuPanel {
+    transform: translateX(0);           /* trượt vào */
+  }
+
+  /* padding trong panel */
+  .mobileMenuInner {
+    padding-top: var(--spacing-4);
+    padding-left: var(--container-padding-mobile);
+    padding-right: var(--container-padding-mobile);
+    padding-bottom: var(--spacing-6);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobileMenuHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-4);
+  }
+
+  .mobileMenuTitle {
+    font-family: var(--font-family-display);
+    font-size: var(--fs-display-sm);
+    line-height: var(--lh-display-sm);
+    color: var(--color-brand-500);
+  }
+
+  .mobileClose {
+    background: none;
+    border: 1px solid var(--color-neutral-300);
+    border-radius: var(--radius-full);
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .mobileNav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-4);
+    border-top: 1px solid var(--color-neutral-200);
+    padding-top: var(--spacing-4);
+  }
+
+  .mobileNavLink {
+    font-family: var(--font-family-body);
+    font-size: var(--fs-text-lg);
+    line-height: var(--lh-text-lg);
+    color: var(--color-neutral-900);
+    text-decoration: none;
+    padding-bottom: var(--spacing-2);
+    border-bottom: 1px solid var(--color-neutral-200);
+  }
+
+  .mobileNavLinkActive {
+    color: var(--color-brand-500);
+    border-color: var(--color-brand-500);
+  }
+}
+
+/* ====== Extra small: màn rất hẹp (ví dụ zoom 400–500%) ====== */
+@media (max-width: 360px) {
+  .headerInner {
+    padding-left: var(--spacing-2);   /* 8px */
+    padding-right: var(--spacing-2);  /* bớt tốn chỗ hai bên */
+  }
+
+  .logoImage {
+    max-width: 50vw;   /* co theo chiều rộng viewport */
+    height: auto;
+  }
+
+  .cartButton {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    font-size: 16px;
+  }
+}
