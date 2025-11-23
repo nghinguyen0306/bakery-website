@@ -38,7 +38,7 @@ export default function SeasonalPage() {
         {/* Lớp ảnh tràn full width */}
         <div className={styles.heroMedia}>
           <Image
-            src="/images/category-hero/banh-theo-mua-hero.png"
+            src="/images/hero-section/hero-section-5.png"
             alt="Bánh theo mùa Giáng Sinh"
             fill
             priority
@@ -71,3 +71,4 @@ export default function SeasonalPage() {
     </main>
   );
 }
+
